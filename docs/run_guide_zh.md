@@ -2,7 +2,7 @@
 
 ## 1. 研究定位
 
-唯一训练程序：`src/RE_DFG_v16_Paper.py`（普通、可直接编辑的 Python 文件，无 pyz、无运行时解包）。
+唯一训练程序：`src/dfrel.py`（普通、可直接编辑的 Python 文件，无 pyz、无运行时解包）。
 
 SHA256：`0a8f228af4b78312c502730d700334c84b20353cb2d8050c8ffd9aab9ae303b4`
 
@@ -42,7 +42,7 @@ cd /path/to/DFReL
 export DFREL_PROJECT="$PWD"
 # 若默认 grammar 路径已可用，可省略下一行；否则填入真实本地文件。
 # export SOLIDITY_GRAMMAR="$PWD/parsers/libtree_sitter_solidity.so"
-APP="$PWD/src/RE_DFG_v16_Paper.py"
+APP="$PWD/src/dfrel.py"
 DATA="$PWD/Jupiter_Data/reentrancy/data.json"  # 目录名沿用历史配置，可用 --data 指向任意位置
 MODEL="$PWD/codet5-base"
 

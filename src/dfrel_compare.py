@@ -1842,13 +1842,13 @@ initial labels and held-out test UID set. Report native vs supervised
 methods as a limited-label scenario, not equal use of unlabeled data.
 
 1. Download reviewed author code on your server (optional helper):
-   python src/RE_DFG_v16_Compare_Final.py compare-fetch --root author_bundles
+   python src/dfrel_compare.py compare-fetch --root author_bundles
 2. Generate/edit JSON config; fill the local model paths, approved commits,
    and per-fold feature files. Model files must be local, NOT task-finetuned
    on held-out RE labels. Use separate Python environments for old repos.
-   python src/RE_DFG_v16_Compare_Final.py compare-config --root author_bundles --out compare.json
+   python src/dfrel_compare.py compare-config --root author_bundles --out compare.json
 3. Freeze a NEW plan from your existing v16 plan and sealed labels.
-   python src/RE_DFG_v16_Compare_Final.py compare-plan --from-plan Results/RE_v16_dev_plan --from-sealed OLD_SEALED --config compare.json --out Results/RE_compare_plan --sealed Results/RE_compare_sealed
+   python src/dfrel_compare.py compare-plan --from-plan Results/RE_v16_dev_plan --from-sealed OLD_SEALED --config compare.json --out Results/RE_compare_plan --sealed Results/RE_compare_sealed
    If DMT/EGFL/VDCEP assets are not ready, use:
    --methods dfg_rel_no_structure paper dfg supervised10 Peculiar Clear
    Later create another plan with --methods DMT EGFL VDCEP, using the
@@ -1858,15 +1858,15 @@ methods as a limited-label scenario, not equal use of unlabeled data.
    the exact original LossStop source with identical settings; never copies
    fixed-100 jobs into a loss-stop plan. Old plans/checkpoints stay intact.
 4. Start two shells on the server, CUDA_VISIBLE_DEVICES=0 and 1:
-   python src/RE_DFG_v16_Compare_Final.py compare-run --plan Results/RE_compare_plan --num-shards 2 --shard-index 0 --resume
-   python src/RE_DFG_v16_Compare_Final.py compare-run --plan Results/RE_compare_plan --num-shards 2 --shard-index 1 --resume
+   python src/dfrel_compare.py compare-run --plan Results/RE_compare_plan --num-shards 2 --shard-index 0 --resume
+   python src/dfrel_compare.py compare-run --plan Results/RE_compare_plan --num-shards 2 --shard-index 1 --resume
    Each external job uses its own fresh process; external interrupted jobs
    restart the fold (native jobs resume at saved epoch/round). Use --methods
    to run a subset without changing shard assignment. No sealed path is
    passed to training. Keep the sealed directory inaccessible to workers.
-5. python src/RE_DFG_v16_Compare_Final.py compare-status --plan Results/RE_compare_plan
+5. python src/dfrel_compare.py compare-status --plan Results/RE_compare_plan
 6. On the scoring machine ONLY, after all registered jobs finish:
-   python src/RE_DFG_v16_Compare_Final.py compare-score --plan Results/RE_compare_plan --sealed Results/RE_compare_sealed --out Results/RE_compare_report
+   python src/dfrel_compare.py compare-score --plan Results/RE_compare_plan --sealed Results/RE_compare_sealed --out Results/RE_compare_report
    Multiple plans: --plan PLAN1 PLAN2 --sealed SEALED1 SEALED2
    Missing unregistered methods are explicitly blank; --require-full checks
    all nine methods. No scores are emitted for an unfinished registered plan.

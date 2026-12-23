@@ -6,11 +6,11 @@ Research code for the DFReL study on low-label smart-contract reentrancy detecti
 
 ## Repository layout
 
-- `src/RE_DFG_v16_Paper.py`: main method and experiment CLI.
-- `src/RE_DFG_v16_LossStop_Final.py`: loss-based stopping variant.
-- `src/RE_DFG_v16_Compare_Final.py`: controlled comparison suite.
-- `docs/RUN_GUIDE_zh.md`: detailed Chinese run guide, matrices and expected artifact layout.
-- `docs/BASELINE_PROVENANCE.md`: commits and links for external baseline code used during controlled comparison.
+- `src/dfrel.py`: main method and experiment CLI.
+- `src/dfrel_early_stop.py`: loss-based stopping variant.
+- `src/dfrel_compare.py`: controlled comparison suite.
+- `docs/run_guide_zh.md`: detailed Chinese run guide, matrices and expected artifact layout.
+- `docs/baseline_provenance.md`: commits and links for external baseline code used during controlled comparison.
 
 ## What is not included
 
@@ -39,20 +39,20 @@ Python 3.10+ is recommended. The detailed guide records the exact package versio
 ## Quick checks
 
 ```bash
-python src/RE_DFG_v16_Paper.py --help
-python src/RE_DFG_v16_Paper.py profiles
-python src/RE_DFG_v16_Paper.py self-test
+python src/dfrel.py --help
+python src/dfrel.py profiles
+python src/dfrel.py self-test
 ```
 
 `self-test` runs the bundled synthetic regression suite and does not require the private benchmark corpus.
 
 ## Running the v16 experiment
 
-See `docs/RUN_GUIDE_zh.md` for the full protocol. A minimal Linux example is:
+See `docs/run_guide_zh.md` for the full protocol. A minimal Linux example is:
 
 ```bash
 export DFREL_PROJECT="$PWD"
-APP="$PWD/src/RE_DFG_v16_Paper.py"
+APP="$PWD/src/dfrel.py"
 DATA="$PWD/Jupiter_Data/reentrancy/data.json"
 MODEL="$PWD/codet5-base"
 
