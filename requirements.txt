@@ -1,0 +1,10 @@
+# GPU PyTorch must be installed separately for the local CUDA/driver version.
+numpy>=1.26,<3
+scipy>=1.11,<2
+scikit-learn>=1.3,<2
+transformers==4.46.3
+tokenizers==0.20.3
+huggingface-hub==0.26.5
+tree-sitter==0.26.0
+tree-sitter-language-pack==1.16.2
+filelock>=3.12,<4
